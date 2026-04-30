@@ -1,4 +1,4 @@
-import { useParams, Link } from 'react-router-dom';
+import { useParams, Link, useNavigate } from 'react-router-dom';
 import { useState } from 'react';
 import { Layout } from '@/components/Layout';
 import { StatusBadge } from '@/components/StatusBadge';
@@ -22,10 +22,12 @@ export default function WorkflowStagePage() {
   const delivery = getDeliveryPhaseById(id);
   const workflowData = getWorkflowSteps(id);
   const auditLogs = getAuditLogs(id);
+  const navigate = useNavigate();
   const [expandedStep, setExpandedStep] = useState(null);
   const [queryText, setQueryText] = useState('');
   const [instructionText, setInstructionText] = useState('');
   const [showAuditLogs, setShowAuditLogs] = useState(false);
+  const [feasibilitySubmitted, setFeasibilitySubmitted] = useState(false);
 
   if (!delivery || !workflowData) {
     return (
@@ -50,8 +52,13 @@ export default function WorkflowStagePage() {
       return;
     }
     toast.success('Requirement submitted successfully! Notification sent to GIS team.');
+    setFeasibilitySubmitted(true);
     setQueryText('');
     setInstructionText('');
+  };
+
+  const handleRaiseAnother = () => {
+    setFeasibilitySubmitted(false);
   };
 
   const handleDownload = () => {
@@ -158,7 +165,7 @@ export default function WorkflowStagePage() {
                   {expandedStep === step.id && (
                     <div className="px-5 pb-5 border-t border-slate-100">
                       <div className="pt-4">
-                        {step.id === 1 && <ShareRequirementContent step={step} queryText={queryText} setQueryText={setQueryText} instructionText={instructionText} setInstructionText={setInstructionText} onSubmit={handleSubmitRequirement} />}
+                        {step.id === 1 && <ShareRequirementContent step={step} queryText={queryText} setQueryText={setQueryText} instructionText={instructionText} setInstructionText={setInstructionText} onSubmit={handleSubmitRequirement} feasibilitySubmitted={feasibilitySubmitted} onRaiseAnother={handleRaiseAnother} onCheckStatus={() => navigate('/imagery-dashboard')} />}
                         {step.id === 2 && <AcceptLabellingContent step={step} onDownload={handleDownload} />}
                         {step.id === 3 && <SubmitShapefileContent step={step} onUpload={handleUpload} />}
                       </div>
@@ -243,7 +250,7 @@ function StatusWidget({ label, value, icon: Icon, color, bg }) {
   );
 }
 
-function ShareRequirementContent({ step, queryText, setQueryText, instructionText, setInstructionText, onSubmit }) {
+function ShareRequirementContent({ step, queryText, setQueryText, instructionText, setInstructionText, onSubmit, feasibilitySubmitted, onRaiseAnother, onCheckStatus }) {
   if (step.status === 'completed') {
     return (
       <div className="space-y-4">
@@ -296,15 +303,41 @@ function ShareRequirementContent({ step, queryText, setQueryText, instructionTex
         />
       </div>
 
-      {/* Submit */}
-      <Button
-        onClick={onSubmit}
-        className="bg-indigo-700 hover:bg-indigo-800 text-white shadow-sm rounded-lg px-6 py-2.5 font-medium"
-        data-testid="submit-requirement-btn"
-      >
-        <Send className="w-4 h-4 mr-2" />
-        Submit Requirement
-      </Button>
+      {/* Submit / Post-Submit */}
+      {feasibilitySubmitted ? (
+        <div className="space-y-3">
+          <div className="bg-emerald-50 border border-emerald-200 rounded-lg p-3 flex items-center gap-2">
+            <CheckCircle2 className="w-4 h-4 text-emerald-600 flex-shrink-0" />
+            <p className="text-sm font-medium text-emerald-800">Feasibility request submitted successfully!</p>
+          </div>
+          <div className="flex items-center gap-3">
+            <Button
+              onClick={onRaiseAnother}
+              variant="outline"
+              className="border-slate-200 text-slate-700 hover:bg-slate-50 text-sm"
+              data-testid="raise-another-btn"
+            >
+              Raise Another Request
+            </Button>
+            <Button
+              onClick={onCheckStatus}
+              className="bg-indigo-700 hover:bg-indigo-800 text-white text-sm"
+              data-testid="check-status-btn"
+            >
+              Check Status
+            </Button>
+          </div>
+        </div>
+      ) : (
+        <Button
+          onClick={onSubmit}
+          className="bg-indigo-700 hover:bg-indigo-800 text-white shadow-sm rounded-lg px-6 py-2.5 font-medium"
+          data-testid="submit-requirement-btn"
+        >
+          <Send className="w-4 h-4 mr-2" />
+          Submit Requirement
+        </Button>
+      )}
     </div>
   );
 }

@@ -357,3 +357,143 @@ export function formatTimestamp(isoStr) {
   const date = new Date(isoStr);
   return date.toLocaleString('en-US', { month: 'short', day: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit' });
 }
+
+// ─── Imagery Feasibility Data ───────────────────────────────────────────────
+
+export const IMAGERY_FEASIBILITIES = [
+  {
+    id: 'FEAS-2025-001',
+    customerId: 'cust-001',
+    customerName: 'Pacific Power',
+    deliveryId: 'DP-2025-001',
+    initiatedOn: '2025-01-10T08:00:00Z',
+    completedOn: '2025-01-22T17:30:00Z',
+    dataType: 'MS',
+    vendor: 'Maxar',
+    status: 'completed',
+  },
+  {
+    id: 'FEAS-2025-002',
+    customerId: 'cust-001',
+    customerName: 'Pacific Power',
+    deliveryId: 'DP-2025-002',
+    initiatedOn: '2025-02-01T09:15:00Z',
+    completedOn: null,
+    dataType: 'DSM',
+    vendor: 'UP42',
+    status: 'in-progress',
+  },
+  {
+    id: 'FEAS-2025-003',
+    customerId: 'cust-002',
+    customerName: 'Midwest Grid Corp',
+    deliveryId: 'DP-2025-003',
+    initiatedOn: '2025-01-05T10:00:00Z',
+    completedOn: '2025-01-18T14:20:00Z',
+    dataType: 'MS',
+    vendor: 'UP42',
+    status: 'completed',
+  },
+  {
+    id: 'FEAS-2025-004',
+    customerId: 'cust-003',
+    customerName: 'Southeast Energy',
+    deliveryId: 'DP-2025-004',
+    initiatedOn: '2025-01-20T11:30:00Z',
+    completedOn: '2025-02-04T16:00:00Z',
+    dataType: 'DTM',
+    vendor: 'Nearmap',
+    status: 'completed',
+  },
+  {
+    id: 'FEAS-2025-005',
+    customerId: 'cust-004',
+    customerName: 'Northern Utilities',
+    deliveryId: 'DP-2025-005',
+    initiatedOn: '2025-02-10T08:45:00Z',
+    completedOn: null,
+    dataType: 'MS',
+    vendor: 'Maxar',
+    status: 'in-progress',
+  },
+  {
+    id: 'FEAS-2025-006',
+    customerId: 'cust-005',
+    customerName: 'Great Plains Electric',
+    deliveryId: 'DP-2025-006',
+    initiatedOn: '2025-01-15T13:00:00Z',
+    completedOn: '2025-01-30T09:10:00Z',
+    dataType: 'DSM',
+    vendor: 'Airbus',
+    status: 'completed',
+  },
+];
+
+// ─── Imagery Orders Data ─────────────────────────────────────────────────────
+
+export const IMAGERY_ORDERS = [
+  {
+    id: 'ORD-2025-001',
+    customerId: 'cust-001',
+    customerName: 'Pacific Power',
+    deliveryId: 'DP-2025-001',
+    feasibilityId: 'FEAS-2025-001',
+    placedOn: '2025-01-24T10:00:00Z',
+    fulfilledOn: '2025-02-10T15:00:00Z',
+    dataType: 'MS',
+    vendor: 'Maxar',
+    status: 'ingestion-completed',
+    dataset: 'DP-2025-001-MS',
+    feederCoverage: 94,
+  },
+  {
+    id: 'ORD-2025-002',
+    customerId: 'cust-002',
+    customerName: 'Midwest Grid Corp',
+    deliveryId: 'DP-2025-003',
+    feasibilityId: 'FEAS-2025-003',
+    placedOn: '2025-01-20T11:30:00Z',
+    fulfilledOn: null,
+    dataType: 'MS',
+    vendor: 'UP42',
+    status: 'download-in-progress',
+    dataset: 'DP-2025-003-MS',
+    feederCoverage: null,
+  },
+  {
+    id: 'ORD-2025-003',
+    customerId: 'cust-003',
+    customerName: 'Southeast Energy',
+    deliveryId: 'DP-2025-004',
+    feasibilityId: 'FEAS-2025-004',
+    placedOn: '2025-02-06T09:00:00Z',
+    fulfilledOn: null,
+    dataType: 'DTM',
+    vendor: 'Nearmap',
+    status: 'waiting-for-approval',
+    dataset: 'DP-2025-004-DTM',
+    feederCoverage: null,
+  },
+  {
+    id: 'ORD-2025-004',
+    customerId: 'cust-005',
+    customerName: 'Great Plains Electric',
+    deliveryId: 'DP-2025-006',
+    feasibilityId: 'FEAS-2025-006',
+    placedOn: '2025-02-01T14:00:00Z',
+    fulfilledOn: null,
+    dataType: 'DSM',
+    vendor: 'Airbus',
+    status: 'gis-processing',
+    dataset: 'DP-2025-006-DSM',
+    feederCoverage: null,
+  },
+];
+
+export function getFeasibilities() {
+  return IMAGERY_FEASIBILITIES;
+}
+
+export function getImageryOrders() {
+  return IMAGERY_ORDERS;
+}

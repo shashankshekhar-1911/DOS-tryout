@@ -1,5 +1,5 @@
 import { NavLink, useLocation, Link } from 'react-router-dom';
-import { LayoutDashboard, Building2, ChevronRight, Satellite, ChevronDown, ChevronUp } from 'lucide-react';
+import { LayoutDashboard, Building2, ChevronRight, Satellite, ChevronDown, ChevronUp, ImageIcon, HelpCircle } from 'lucide-react';
 import { useState } from 'react';
 import { CUSTOMERS } from '@/data/mockData';
 
@@ -42,6 +42,21 @@ export const Layout = ({ children, breadcrumbs = [] }) => {
             Dashboard
           </NavLink>
 
+          <NavLink
+            to="/imagery-dashboard"
+            data-testid="nav-imagery-dashboard"
+            className={({ isActive }) =>
+              `flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${
+                isActive
+                  ? 'bg-indigo-50 text-indigo-700'
+                  : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
+              }`
+            }
+          >
+            <ImageIcon className="w-[18px] h-[18px]" />
+            Imagery Dashboard
+          </NavLink>
+
           <div>
             <button
               data-testid="nav-customers-toggle"
@@ -82,8 +97,24 @@ export const Layout = ({ children, breadcrumbs = [] }) => {
         </nav>
 
         {/* Footer */}
-        <div className="px-6 py-4 border-t border-slate-100">
-          <p className="text-[11px] text-slate-400 font-medium">DOS v1.0.0 Beta</p>
+        <div className="border-t border-slate-100">
+          <NavLink
+            to="/help"
+            data-testid="nav-help"
+            className={({ isActive }) =>
+              `flex items-center gap-3 px-3 py-3 mx-3 my-2 rounded-lg text-sm font-medium transition-colors ${
+                isActive
+                  ? 'bg-indigo-50 text-indigo-700'
+                  : 'text-slate-500 hover:bg-slate-50 hover:text-slate-900'
+              }`
+            }
+          >
+            <HelpCircle className="w-[18px] h-[18px]" />
+            Help
+          </NavLink>
+          <div className="px-6 pb-4">
+            <p className="text-[11px] text-slate-400 font-medium">DOS v1.0.0 Beta</p>
+          </div>
         </div>
       </aside>
 
